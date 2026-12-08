@@ -3,514 +3,533 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>taxhelp — Pakistani FBR Income Tax Filing, NTN &amp; ATL Services</title>
-  <meta name="description" content="File your FBR income tax return in Pakistan in minutes. Salaried individuals, PSEB freelancers, NTN registration, Wealth Statement &amp; ATL status verification." />
-
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <title>taxhelp — Pakistan FBR Tax Filing, Calculator &amp; Corporate Advisory</title>
+  <meta name="description" content="Calculate your Pakistan FY 2026-27 salary &amp; freelance income tax, check FBR ATL status, and hire experts for tax compliance, SECP, QuickBooks/ERPNext, internal audit, and financial modeling." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-
-  <!-- Theme Custom CSS (WordPress wp_enqueue_style ready) -->
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link href="assets/css/style.css" rel="stylesheet" />
 </head>
 <body>
-
-  <!-- =====================================================================
-       HEADER / NAVIGATION (WP header.php ready)
-       ===================================================================== -->
-  <header class="fixed-top">
-    <nav class="navbar navbar-expand-lg th-navbar" aria-label="Primary Navigation">
+  <!-- Top Navigation -->
+  <header class="th-navbar sticky-top">
+    <nav class="navbar navbar-expand-lg">
       <div class="container">
-        <a class="navbar-brand d-flex align-items-center" href="#home">
-          <img src="assets/images/logo-light.svg" alt="taxhelp - Tax &amp; Financial Services" class="logo-light-mode" />
-          <img src="assets/images/logo-dark.svg" alt="taxhelp - Tax &amp; Financial Services" class="logo-dark-mode" />
+        <a class="navbar-brand d-flex align-items-center" href="index.html" aria-label="taxhelp Home">
+          <img src="assets/images/logo-light.svg" alt="taxhelp" height="36" class="logo-light-mode" />
+          <img src="assets/images/logo-dark.svg" alt="taxhelp" height="36" class="logo-dark-mode" />
         </a>
 
         <div class="d-flex align-items-center gap-2 order-lg-3">
-          <!-- Light / Dark Mode Switcher -->
-          <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Light and Dark Theme" title="Switch Theme">
-            <i class="bi bi-moon-stars-fill" id="themeToggleIcon"></i>
+          <button type="button" class="btn btn-th-outline btn-sm px-2.5 theme-toggle-btn" aria-label="Toggle color theme" title="Toggle Dark / Light Mode">
+            <i class="bi bi-moon-stars-fill"></i>
           </button>
-
-          <button type="button" class="btn btn-emerald d-none d-sm-inline-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#filingWizardModal">
-            <span>File Now</span>
-            <i class="bi bi-arrow-right"></i>
+          <button type="button" class="btn btn-th-primary btn-sm d-none d-sm-inline-flex align-items-center gap-1" data-bs-toggle="modal" data-bs-target="#filingWizardModal" data-open-service="Individual & Salaried Tax Return (FBR IRIS)">
+            <i class="bi bi-file-earmark-check"></i> Start Filing
           </button>
-
-          <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
           </button>
         </div>
 
-        <div class="collapse navbar-collapse order-lg-2" id="mainNav">
+        <div class="collapse navbar-collapse order-lg-2" id="mainNavbar">
           <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
-            <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-            <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
-            <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
-            <li class="nav-item"><a class="nav-link" href="#faq">Tax Guides</a></li>
+            <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#calculator">Tax Calculator</a></li>
+            <li class="nav-item"><a class="nav-link " href="services.html">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#atl-checker">ATL Status</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#packages">Packages</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#faq">FAQs</a></li>
           </ul>
-          <div class="d-sm-none mt-2 pb-2">
-            <button type="button" class="btn btn-emerald w-100" data-bs-toggle="modal" data-bs-target="#filingWizardModal">
-              Start Filing Now
-            </button>
-          </div>
         </div>
       </div>
     </nav>
   </header>
 
   <main>
-    <!-- ===================================================================
-         HERO SECTION WITH PARALLAX & INTERACTIVE PKR TAX CALCULATOR
-         =================================================================== -->
-    <section id="home" class="hero-section">
-      <!-- Parallax Background Elements -->
-      <div class="parallax-grid-bg" data-parallax-speed="0.12"></div>
-      <div class="parallax-orb orb-1" data-parallax-speed="-0.18"></div>
-      <div class="parallax-orb orb-2" data-parallax-speed="0.22"></div>
-
-      <div class="container position-relative" style="z-index: 2;">
-        <div class="row align-items-center g-5">
-          <!-- Left Hero Copy -->
-          <div class="col-lg-6 reveal-up">
-            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-              <span class="hero-badge">
-                <i class="bi bi-shield-check"></i> FBR IRIS Compliant &bull; Tax Year 2026
-              </span>
-              <span class="pk-flag-pill">
-                <i class="bi bi-moon-stars-fill"></i> Pakistan
-              </span>
-            </div>
-
-            <h1 class="display-4 fw-extrabold mb-3 lh-sm">
-              File Your <span class="text-emerald">FBR Taxes</span> in Pakistan in Minutes
+    <!-- Hero + Live Interactive Tax Calculator -->
+    <section class="th-hero" id="calculator">
+      <div class="container">
+        <div class="row align-items-start g-4 g-lg-5">
+          <!-- Left Pitch -->
+          <div class="col-lg-5 pt-lg-2">
+            <span class="th-badge mb-3"><i class="bi bi-patch-check-fill"></i> Updated for Finance Act 2026 (FY 2026-27)</span>
+            <h1 class="th-hero-title mb-3">
+              Pakistan Tax Filing, <span style="color: var(--th-primary);">Compliance &amp; CFO Advisory</span> Made Effortless.
             </h1>
-
-            <p class="lead text-muted-custom mb-4">
-              Hassle-free income tax return filing, instant NTN registration, Wealth Statement (Section 116) reconciliation, and Active Taxpayer List (ATL) verification reviewed by certified Pakistani tax consultants.
+            <p class="text-body-secondary fs-6 mb-4">
+              Calculate exact monthly &amp; annual FBR income tax, reverse-engineer gross salary from target take-home pay, or partner with our chartered specialists for FBR/SECP retainers, cloud ERP, and financial modeling.
             </p>
-
-            <div class="d-flex flex-wrap gap-3 mb-4">
-              <button type="button" class="btn btn-emerald btn-lg d-inline-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#filingWizardModal">
-                <span>Start Filing Now</span>
-                <i class="bi bi-arrow-right-circle-fill"></i>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <button class="btn btn-th-primary" data-bs-toggle="modal" data-bs-target="#filingWizardModal" data-open-service="Individual & Salaried Tax Return (FBR IRIS)">
+                <i class="bi bi-rocket-takeoff me-1"></i> File My Tax Return
               </button>
+              <a href="services.html" class="btn btn-th-outline">
+                Explore All 8 Services <i class="bi bi-arrow-right ms-1"></i>
+              </a>
             </div>
 
-            <!-- Trust Metrics -->
-            <div class="row g-3 pt-3 border-top" style="border-color: var(--th-border-color) !important;">
+            <div class="row g-3 pt-2">
               <div class="col-4">
-                <h4 class="mb-0 text-emerald" data-count-target="52000" data-count-suffix="+">0</h4>
-                <small class="text-muted-custom fw-medium">Returns Filed</small>
+                <div class="th-card p-3 text-center">
+                  <div class="fw-800 fs-5" style="color: var(--th-primary);">FY 26-27</div>
+                  <div class="small text-body-secondary">Latest FBR Slabs</div>
+                </div>
               </div>
               <div class="col-4">
-                <h4 class="mb-0" data-count-target="99" data-count-suffix=".8%">0</h4>
-                <small class="text-muted-custom fw-medium">FBR Acceptance</small>
+                <div class="th-card p-3 text-center">
+                  <div class="fw-800 fs-5" style="color: var(--th-primary);">0.25%</div>
+                  <div class="small text-body-secondary">PSEB IT Export</div>
+                </div>
               </div>
               <div class="col-4">
-                <h4 class="mb-0 text-gold" data-count-target="24" data-count-suffix=" Hrs">0</h4>
-                <small class="text-muted-custom fw-medium">ATL Activation</small>
+                <div class="th-card p-3 text-center">
+                  <div class="fw-800 fs-5" style="color: var(--th-primary);">100%</div>
+                  <div class="small text-body-secondary">IRIS &amp; SECP</div>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Right Interactive Pakistani Tax Estimator Widget -->
-          <div class="col-lg-6 reveal-up" data-delay="140">
-            <div class="position-relative">
-              <!-- Floating Parallax Verification Card -->
-              <div class="floating-status-badge d-none d-md-flex align-items-center gap-2 position-absolute top-0 end-0 translate-middle-y me-3" data-parallax-speed="-0.08">
-                <span class="badge rounded-pill bg-success p-2"><i class="bi bi-check-lg"></i></span>
+          <!-- Right Calculator Card (mytaxcalculator.pk functionality) -->
+          <div class="col-lg-7">
+            <div class="th-card p-4 p-md-4">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <div>
-                  <div class="fw-bold small">FBR Compliant &amp; Verified</div>
-                  <div class="text-muted-custom" style="font-size: 0.75rem;">256-bit Encrypted IRIS Sync</div>
+                  <h2 class="h5 fw-bold mb-0">Pakistan Income Tax Calculator</h2>
+                  <small class="text-body-secondary">Instant monthly, annual, reverse &amp; increment breakdown</small>
                 </div>
+                <select id="calcFiscalYear" class="form-select form-select-sm calc-select w-auto" aria-label="Select Fiscal Year">
+                  <option value="2026-27" selected>FY 2026-27 (Latest)</option>
+                  <option value="2025-26">FY 2025-26</option>
+                  <option value="2024-25">FY 2024-25</option>
+                </select>
               </div>
 
-              <div class="calc-widget-card">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                  <div>
-                    <h5 class="mb-0">Pakistani Tax Filing Estimator</h5>
-                    <small class="text-muted-custom">Calculate your annual FBR liability in PKR</small>
+              <!-- Calculator Mode Switcher -->
+              <ul class="nav nav-pills calc-mode-pills gap-2 mb-3" role="tablist">
+                <li class="nav-item">
+                  <button type="button" class="nav-link active" data-calc-mode="salary">Salary Tax</button>
+                </li>
+                <li class="nav-item">
+                  <button type="button" class="nav-link" data-calc-mode="reverse">Reverse (Net &rarr; Gross)</button>
+                </li>
+                <li class="nav-item">
+                  <button type="button" class="nav-link" data-calc-mode="increment">Salary Increment</button>
+                </li>
+                <li class="nav-item">
+                  <button type="button" class="nav-link" data-calc-mode="freelancer">Freelancer / IT</button>
+                </li>
+              </ul>
+
+              <form id="taxCalculatorForm" onsubmit="return false;">
+                <div class="row g-3">
+                  <div class="col-md-8">
+                    <label id="calcPrimaryLabel" for="calcPrimaryAmount" class="form-label small fw-bold mb-1">Gross Salary (PKR)</label>
+                    <div class="input-group calc-input-group">
+                      <span class="input-group-text">Rs.</span>
+                      <input type="number" id="calcPrimaryAmount" class="form-control" value="200000" min="0" step="1000" />
+                    </div>
                   </div>
-                  <span class="badge rounded-pill" style="background: var(--th-gold-soft); color: var(--th-gold);">TY 2025-26</span>
+                  <div class="col-md-4">
+                    <label for="calcPeriod" class="form-label small fw-bold mb-1">Pay Frequency</label>
+                    <select id="calcPeriod" class="form-select calc-select">
+                      <option value="monthly" selected>Monthly</option>
+                      <option value="annual">Yearly / Annual</option>
+                    </select>
+                  </div>
                 </div>
 
-                <div class="mb-3">
-                  <label for="calcIncomeType" class="form-label small fw-bold text-muted-custom">Select Taxpayer Category</label>
-                  <select id="calcIncomeType" class="form-select">
-                    <option value="salaried" selected>Salaried Individual (Form 181)</option>
-                    <option value="pseb">Freelancer / IT Export (PSEB 0.25%)</option>
-                    <option value="freelance_non_pseb">Freelancer / IT Export (Non-PSEB 1.0%)</option>
-                    <option value="business">Business Individual / AOP</option>
+                <!-- Quick Salary Presets -->
+                <div class="d-flex flex-wrap align-items-center gap-1 mt-2 mb-3">
+                  <span class="small text-body-secondary me-1">Quick select:</span>
+                  <button type="button" class="calc-preset-chip" data-amount="60000">60k</button>
+                  <button type="button" class="calc-preset-chip" data-amount="100000">100k</button>
+                  <button type="button" class="calc-preset-chip" data-amount="150000">150k</button>
+                  <button type="button" class="calc-preset-chip active" data-amount="200000">200k</button>
+                  <button type="button" class="calc-preset-chip" data-amount="300000">300k</button>
+                  <button type="button" class="calc-preset-chip" data-amount="500000">500k</button>
+                </div>
+
+                <!-- Salary Increment Input (hidden unless increment mode) -->
+                <div id="calcIncrementWrap" class="mb-3 d-none">
+                  <label for="calcNewSalary" class="form-label small fw-bold mb-1">New Revised Gross Salary (PKR)</label>
+                  <div class="input-group calc-input-group">
+                    <span class="input-group-text">Rs.</span>
+                    <input type="number" id="calcNewSalary" class="form-control" value="260000" min="0" step="1000" />
+                  </div>
+                </div>
+
+                <!-- Freelancer PSEB Option (hidden unless freelancer mode) -->
+                <div id="calcFreelancerWrap" class="mb-3 d-none">
+                  <label for="calcPsebStatus" class="form-label small fw-bold mb-1">PSEB Registration Status (Section 154A)</label>
+                  <select id="calcPsebStatus" class="form-select calc-select">
+                    <option value="0.0025" selected>PSEB Registered IT / Freelance Exporter (0.25% Final Tax)</option>
+                    <option value="0.01">Non-PSEB IT / Freelance Exporter (1.00% Final Tax)</option>
                   </select>
                 </div>
 
-                <div class="mb-3">
-                  <div class="d-flex justify-content-between">
-                    <label for="calcAnnualIncome" class="form-label small fw-bold text-muted-custom">Annual Taxable Income (PKR)</label>
-                    <span class="small fw-semibold text-emerald" id="calcEffectiveRate">1.88% Effective Rate</span>
-                  </div>
-                  <div class="input-group">
-                    <span class="input-group-text fw-bold bg-surface-alt border-end-0">PKR</span>
-                    <input type="text" id="calcAnnualIncome" class="form-control fw-bold fs-5 border-start-0" value="2,400,000" aria-label="Annual Income in PKR" />
-                  </div>
-                  <input type="range" class="form-range mt-2" id="calcIncomeRange" min="0" max="10000000" step="50000" value="2400000" aria-label="Income Slider" />
-                </div>
-
-                <div class="row g-3 align-items-center">
-                  <div class="col-sm-7">
-                    <div class="calc-result-box">
-                      <div class="small text-muted-custom fw-semibold">Estimated Annual Tax</div>
-                      <div class="fs-3 fw-extrabold text-emerald" id="calcTaxOutput">PKR 45,000</div>
-                      <div class="small text-muted-custom" id="calcMonthlyTax">PKR 3,750 / month</div>
+                <!-- Optional Bonus & Post-Tax Deductions -->
+                <div id="calcSalaryExtraFields" class="row g-2 mb-3">
+                  <div class="col-6">
+                    <label for="calcAnnualBonus" class="form-label small text-body-secondary mb-1">Annual Taxable Bonus (Optional)</label>
+                    <div class="input-group input-group-sm calc-input-group">
+                      <span class="input-group-text">Rs.</span>
+                      <input type="number" id="calcAnnualBonus" class="form-control" value="0" min="0" step="5000" />
                     </div>
                   </div>
-                  <div class="col-sm-5">
-                    <div class="calc-result-box text-center">
-                      <div class="small text-muted-custom fw-semibold mb-1">Tax Slab Curve</div>
-                      <div class="chart-bar-wrap" aria-hidden="true">
-                        <div class="chart-bar active" style="height: 22%;"></div>
-                        <div class="chart-bar active" style="height: 40%;"></div>
-                        <div class="chart-bar active" style="height: 58%;"></div>
-                        <div class="chart-bar" style="height: 78%;"></div>
-                        <div class="chart-bar" style="height: 100%;"></div>
+                  <div class="col-6">
+                    <label for="calcMonthlyDeductions" class="form-label small text-body-secondary mb-1">Monthly Post-Tax Deductions</label>
+                    <div class="input-group input-group-sm calc-input-group">
+                      <span class="input-group-text">Rs.</span>
+                      <input type="number" id="calcMonthlyDeductions" class="form-control" value="0" min="0" step="500" />
+                    </div>
+                  </div>
+                </div>
+              </form>
+
+              <!-- Primary Result Highlight -->
+              <div class="calc-result-box mb-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                  <div>
+                    <div id="resMainTitle" class="small text-body-secondary fw-semibold">Monthly Take-Home Pay</div>
+                    <div id="resMainValue" class="calc-stat-value" style="color: var(--th-primary);">Rs. 187,000</div>
+                  </div>
+                  <div class="text-md-end">
+                    <span class="badge rounded-pill text-bg-light border">Effective Rate: <strong id="resEffectiveRate">6.50%</strong></span>
+                    <div id="resSlabNote" class="small text-body-secondary mt-1">Rs. 2,200,001 to 3,200,000 — Rs. 116,000 + 20%</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4-Card Monthly / Annual Breakdown -->
+              <div class="row g-2 text-center mb-3">
+                <div class="col-6 col-sm-3">
+                  <div class="p-2 rounded-3 border">
+                    <div class="small text-body-secondary">Monthly Tax</div>
+                    <div id="resMonthlyTax" class="fw-bold text-danger">Rs. 13,000</div>
+                  </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                  <div class="p-2 rounded-3 border">
+                    <div class="small text-body-secondary">Annual Tax</div>
+                    <div id="resAnnualTax" class="fw-bold text-danger">Rs. 156,000</div>
+                  </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                  <div class="p-2 rounded-3 border">
+                    <div class="small text-body-secondary">Monthly Net</div>
+                    <div id="resMonthlyNet" class="fw-bold">Rs. 187,000</div>
+                  </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                  <div class="p-2 rounded-3 border">
+                    <div class="small text-body-secondary">Annual Net</div>
+                    <div id="resAnnualNet" class="fw-bold">Rs. 2,244,000</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Collapsible FBR Slab Reference Table -->
+              <div class="accordion accordion-flush border rounded-3 overflow-hidden" id="slabAccordion">
+                <div class="accordion-item bg-transparent">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button collapsed py-2 px-3 small fw-bold bg-transparent" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSlabs">
+                      View FBR Salaried Tax Slabs (<span id="calcSlabYearBadge" class="mx-1">2026-27</span>)
+                    </button>
+                  </h2>
+                  <div id="collapseSlabs" class="accordion-collapse collapse" data-bs-parent="#slabAccordion">
+                    <div class="accordion-body p-0">
+                      <div class="table-responsive">
+                        <table class="table table-sm slab-table mb-0">
+                          <thead>
+                            <tr>
+                              <th>Annual Taxable Income</th>
+                              <th class="text-end">Tax Rate</th>
+                            </tr>
+                          </thead>
+                          <tbody id="calcSlabTableBody"></tbody>
+                        </table>
                       </div>
                     </div>
                   </div>
                 </div>
+              </div>
 
-                <div class="mt-3 pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2" style="border-color: var(--th-border-color) !important;">
-                  <div class="small text-muted-custom">
-                    <span class="fw-bold text-emerald">1.</span> Calculate &rarr;
-                    <span class="fw-bold text-emerald">2.</span> Upload Docs &rarr;
-                    <span class="fw-bold text-emerald">3.</span> File to FBR
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Services Carousel Section -->
+    <section class="py-5" id="services-carousel-section">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+          <div>
+            <span class="th-badge mb-2"><i class="bi bi-grid-1x2-fill"></i> End-to-End Tax, Accounting &amp; CFO Practice</span>
+            <h2 class="fw-800 mb-1">Complete Tax &amp; Financial Advisory Services</h2>
+            <p class="text-body-secondary mb-0">From individual FBR filings to full-cycle corporate retainers, ERP migrations, internal audits, and financial modeling.</p>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button class="carousel-control-custom" type="button" data-bs-target="#allServicesCarousel" data-bs-slide="prev" aria-label="Previous services">
+              <i class="bi bi-chevron-left"></i>
+            </button>
+            <button class="carousel-control-custom" type="button" data-bs-target="#allServicesCarousel" data-bs-slide="next" aria-label="Next services">
+              <i class="bi bi-chevron-right"></i>
+            </button>
+            <a href="services.html" class="btn btn-th-primary btn-sm ms-2">View All Services <i class="bi bi-arrow-up-right ms-1"></i></a>
+          </div>
+        </div>
+
+        <div id="allServicesCarousel" class="carousel slide" data-bs-ride="false">
+          <div class="carousel-inner">
+            <!-- Slide 1: Core FBR & Individual Tax Services -->
+            <div class="carousel-item active">
+              <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                  <div class="th-card th-card-hover p-4 h-100 d-flex flex-column">
+                    <div class="service-icon-box mb-3"><i class="bi bi-person-badge"></i></div>
+                    <h3 class="h5 fw-bold">Individual &amp; Salaried Tax Filing</h3>
+                    <p class="small text-body-secondary flex-grow-1">Complete annual income tax return preparation on FBR IRIS, salary tax credit optimization, and Form 116 wealth statement reconciliation.</p>
+                    <a href="services.html#individual-tax" class="small fw-bold text-decoration-none" style="color: var(--th-primary);">Learn More <i class="bi bi-arrow-right"></i></a>
                   </div>
-                  <button type="button" class="btn btn-sm btn-emerald" data-bs-toggle="modal" data-bs-target="#filingWizardModal">
-                    Lock &amp; File Now
-                  </button>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                  <div class="th-card th-card-hover p-4 h-100 d-flex flex-column">
+                    <div class="service-icon-box mb-3"><i class="bi bi-laptop"></i></div>
+                    <h3 class="h5 fw-bold">Freelancer &amp; IT Export Tax</h3>
+                    <p class="small text-body-secondary flex-grow-1">PSEB registration support, PRC documentation, and Section 154A final tax filing at 0.25% for software developers and remote exporters.</p>
+                    <a href="services.html#freelancer-pseb" class="small fw-bold text-decoration-none" style="color: var(--th-primary);">Learn More <i class="bi bi-arrow-right"></i></a>
+                  </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                  <div class="th-card th-card-hover p-4 h-100 d-flex flex-column">
+                    <div class="service-icon-box mb-3"><i class="bi bi-card-checklist"></i></div>
+                    <h3 class="h5 fw-bold">NTN Registration &amp; ATL Status</h3>
+                    <p class="small text-body-secondary flex-grow-1">Fast FBR IRIS enrollment, business bank account NTN certificates, and Active Taxpayer List (ATL) activation to slash withholding taxes.</p>
+                    <a href="services.html#ntn-atl" class="small fw-bold text-decoration-none" style="color: var(--th-primary);">Learn More <i class="bi bi-arrow-right"></i></a>
+                  </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                  <div class="th-card th-card-hover p-4 h-100 d-flex flex-column">
+                    <div class="service-icon-box mb-3"><i class="bi bi-building-check"></i></div>
+                    <h3 class="h5 fw-bold">Wealth &amp; Asset Reconciliation</h3>
+                    <p class="small text-body-secondary flex-grow-1">Net-worth inflows/outflows balancing, property &amp; vehicle declarations, foreign remittance exemptions (Sec 111(4)), and gift deed documentation.</p>
+                    <a href="services.html#individual-tax" class="small fw-bold text-decoration-none" style="color: var(--th-primary);">Learn More <i class="bi bi-arrow-right"></i></a>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ===================================================================
-         SERVICES TAILORED FOR PAKISTAN
-         =================================================================== -->
-    <section id="services" class="py-5 my-4">
-      <div class="container">
-        <div class="text-center max-w-700 mx-auto mb-5 reveal-up">
-          <span class="hero-badge mb-2">Comprehensive FBR Solutions</span>
-          <h2 class="display-6 mb-3">Our Services Tailored for Pakistan</h2>
-          <p class="text-muted-custom">
-            Whether you draw a monthly salary in Islamabad, export software from Lahore, or run a trading company in Karachi, we automate your FBR compliance.
-          </p>
-        </div>
-
-        <div class="row g-4">
-          <!-- Service 1 -->
-          <div class="col-md-6 col-lg-3 reveal-up" data-delay="50">
-            <div class="service-card d-flex flex-column">
-              <div class="service-icon-box">
-                <i class="bi bi-briefcase-fill"></i>
-              </div>
-              <h5 class="mb-2">Salaried Individuals</h5>
-              <p class="text-muted-custom small flex-grow-1">
-                Complete income tax return filing with employer Form 181 withholding adjustments, Zakat, charitable donations, and pension tax credits.
-              </p>
-              <a href="#pricing" class="text-emerald fw-bold text-decoration-none small d-inline-flex align-items-center gap-1 mt-2">
-                <span>From PKR 1,500</span> <i class="bi bi-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Service 2 -->
-          <div class="col-md-6 col-lg-3 reveal-up" data-delay="120">
-            <div class="service-card d-flex flex-column">
-              <div class="service-icon-box">
-                <i class="bi bi-laptop"></i>
-              </div>
-              <h5 class="mb-2">Freelancers &amp; IT (PSEB)</h5>
-              <p class="text-muted-custom small flex-grow-1">
-                Specialized filing for Upwork, Fiverr, and remote engineers under the 0.25% PSEB &amp; 1% IT export remittance tax regimes with PRC matching.
-              </p>
-              <a href="#pricing" class="text-emerald fw-bold text-decoration-none small d-inline-flex align-items-center gap-1 mt-2">
-                <span>PSEB Registration + Filing</span> <i class="bi bi-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Service 3 -->
-          <div class="col-md-6 col-lg-3 reveal-up" data-delay="190">
-            <div class="service-card d-flex flex-column">
-              <div class="service-icon-box">
-                <i class="bi bi-building-check"></i>
-              </div>
-              <h5 class="mb-2">Business &amp; Companies</h5>
-              <p class="text-muted-custom small flex-grow-1">
-                Sole proprietorships, AOP partnerships, and SECP Pvt. Ltd. corporate returns, monthly Sales Tax (STRN), and withholding statements.
-              </p>
-              <a href="#pricing" class="text-emerald fw-bold text-decoration-none small d-inline-flex align-items-center gap-1 mt-2">
-                <span>Explore Business Plans</span> <i class="bi bi-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Service 4 -->
-          <div class="col-md-6 col-lg-3 reveal-up" data-delay="260">
-            <div class="service-card d-flex flex-column">
-              <div class="service-icon-box">
-                <i class="bi bi-safe2-fill"></i>
-              </div>
-              <h5 class="mb-2">Wealth Statement &amp; NTN</h5>
-              <p class="text-muted-custom small flex-grow-1">
-                Same-day FBR NTN registration, Section 116 asset &amp; liability reconciliation, foreign remittance documentation, and ATL surcharge clearance.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         INSTANT FBR ATL STATUS CHECKER SECTION
-         =================================================================== -->
-    <section id="atl-checker" class="py-5 bg-surface-alt" hidden>
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-9 reveal-up">
-            <div class="atl-checker-card">
-              <div class="row align-items-center g-4">
-                <div class="col-md-5">
-                  <span class="hero-badge mb-2"><i class="bi bi-patch-check-fill"></i> Live Verification</span>
-                  <h3 class="mb-2">FBR Active Taxpayer (ATL) Checker</h3>
-                  <p class="text-muted-custom small mb-0">
-                    Avoid double withholding tax on bank cash withdrawals, vehicle tokens, and property transfers. Check your CNIC or NTN status immediately.
-                  </p>
-                </div>
-                <div class="col-md-7">
-                  <form id="atlCheckerForm" novalidate>
-                    <label for="atlCnicInput" class="form-label small fw-bold text-muted-custom">Enter 13-Digit CNIC or 7-Digit NTN</label>
-                    <div class="input-group input-group-lg">
-                      <input type="text" id="atlCnicInput" class="form-control" placeholder="e.g. 61101-1234567-2" maxlength="15" required />
-                      <button type="submit" class="btn btn-emerald px-4">
-                        Verify Now
-                      </button>
+            <!-- Slide 2: New Corporate Retainer, Cloud ERP, Audit & Modeling Pillars -->
+            <div class="carousel-item">
+              <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                  <div class="th-card th-card-hover p-4 h-100 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                      <div class="service-icon-box"><i class="bi bi-briefcase-fill"></i></div>
+                      <span class="badge text-bg-success-subtle text-success border">Recurring Retainer</span>
                     </div>
-                  </form>
-                  <div id="atlResultContainer" aria-live="polite"></div>
+                    <h3 class="h5 fw-bold">1. Tax &amp; Corporate Compliance</h3>
+                    <p class="small text-body-secondary flex-grow-1">FBR &amp; provincial sales tax (PRA, SRB, KPRA, BRA), SECP Form A/29 statutory returns, EOBI/PESSI filings, and FBR audit notice defense.</p>
+                    <a href="services.html#tax-corporate-retainer" class="small fw-bold text-decoration-none" style="color: var(--th-primary);">Explore Pillar Details <i class="bi bi-arrow-right"></i></a>
+                  </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                  <div class="th-card th-card-hover p-4 h-100 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                      <div class="service-icon-box"><i class="bi bi-cloud-check-fill"></i></div>
+                      <span class="badge text-bg-primary-subtle text-primary border">Setup + Monthly</span>
+                    </div>
+                    <h3 class="h5 fw-bold">2. Cloud Accounting &amp; ERP</h3>
+                    <p class="small text-body-secondary flex-grow-1">QuickBooks Online (QBO) &amp; ERPNext migrations, outsourced full-cycle bookkeeping, and multi-entity UAE/US/UK consolidation.</p>
+                    <a href="services.html#cloud-accounting" class="small fw-bold text-decoration-none" style="color: var(--th-primary);">Explore Pillar Details <i class="bi bi-arrow-right"></i></a>
+                  </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                  <div class="th-card th-card-hover p-4 h-100 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                      <div class="service-icon-box"><i class="bi bi-search-heart"></i></div>
+                      <span class="badge text-bg-warning-subtle text-warning-emphasis border">Project-Based</span>
+                    </div>
+                    <h3 class="h5 fw-bold">3. Internal Audit &amp; Leakage Control</h3>
+                    <p class="small text-body-secondary flex-grow-1">Multi-account ledger &amp; cash reconciliations, procurement/FAR fraud controls, and Big 4-standard external audit readiness schedules.</p>
+                    <a href="services.html#internal-audit" class="small fw-bold text-decoration-none" style="color: var(--th-primary);">Explore Pillar Details <i class="bi bi-arrow-right"></i></a>
+                  </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                  <div class="th-card th-card-hover p-4 h-100 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                      <div class="service-icon-box"><i class="bi bi-bar-chart-line-fill"></i></div>
+                      <span class="badge text-bg-info-subtle text-info-emphasis border">Advisory</span>
+                    </div>
+                    <h3 class="h5 fw-bold">4. Financial Modeling &amp; MIS</h3>
+                    <p class="small text-body-secondary flex-grow-1">Automated Excel dashboards, unit economics &amp; break-even pricing, and 12-month rolling cash flow &amp; tax runway forecasting.</p>
+                    <a href="services.html#financial-modeling" class="small fw-bold text-decoration-none" style="color: var(--th-primary);">Explore Pillar Details <i class="bi bi-arrow-right"></i></a>
+                  </div>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <!-- Carousel Slide Indicators -->
+          <div class="d-flex justify-content-center gap-2 mt-4">
+            <button type="button" data-bs-target="#allServicesCarousel" data-bs-slide-to="0" class="btn btn-sm btn-th-outline active">1. Core Individual &amp; Freelancer Tax</button>
+            <button type="button" data-bs-target="#allServicesCarousel" data-bs-slide-to="1" class="btn btn-sm btn-th-outline">2. Corporate Retainer, ERP, Audit &amp; MIS</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATL Status Verification -->
+    <section class="py-5" id="atl-checker">
+      <div class="container">
+        <div class="th-card p-4 p-md-5">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+              <span class="th-badge mb-2"><i class="bi bi-person-check"></i> FBR Active Taxpayer Verification</span>
+              <h2 class="fw-800 mb-2">Check Your Active Taxpayer List (ATL) Status</h2>
+              <p class="text-body-secondary mb-0">
+                Active filers save up to 50%–100% on banking withholding taxes, vehicle token &amp; registration fees, dividend taxes, and property transfers across Pakistan.
+              </p>
+            </div>
+            <div class="col-lg-6">
+              <form id="atlCheckerForm" class="row g-2">
+                <div class="col-sm-8">
+                  <input type="text" id="atlRegInput" class="form-control form-control-lg" placeholder="Enter 13-digit CNIC or 7-digit NTN" maxlength="15" required />
+                </div>
+                <div class="col-sm-4 d-grid">
+                  <button type="submit" class="btn btn-th-primary btn-lg">Verify ATL</button>
+                </div>
+              </form>
+              <div id="atlResultBox" class="d-none"></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         HOW IT WORKS (3-STEP WORKFLOW)
-         =================================================================== -->
-    <section id="how-it-works" class="py-5 my-4">
+    <!-- Transparent Packages -->
+    <section class="py-5" id="packages">
       <div class="container">
-        <div class="text-center mb-5 reveal-up">
-          <span class="hero-badge mb-2">Simple 3-Step Process</span>
-          <h2 class="display-6 mb-2">From Documents to FBR Receipt in 24 Hours</h2>
-          <p class="text-muted-custom">No confusing IRIS portals or complex tax jargon—our guided wizard handles every annexure.</p>
+        <div class="text-center max-w-2xl mx-auto mb-5">
+          <span class="th-badge mb-2"><i class="bi bi-tag-fill"></i> Clear, Predictable Engagements</span>
+          <h2 class="fw-800">Filing &amp; Corporate Retainer Packages</h2>
+          <p class="text-body-secondary">Start with a single annual filing or onboard our dedicated finance team on a monthly retainer.</p>
         </div>
 
         <div class="row g-4">
-          <div class="col-md-4 reveal-up" data-delay="60">
-            <div class="service-card text-center">
-              <div class="badge rounded-pill bg-emerald text-white px-3 py-2 mb-3 fw-bold" style="background-color: var(--th-emerald);">Step 01</div>
-              <h5>Answer Simple Questions</h5>
-              <p class="text-muted-custom small mb-0">
-                Select your income sources (salary, freelance, rent, capital gains) and upload your salary certificate or bank statement.
-              </p>
-            </div>
-          </div>
-          <div class="col-md-4 reveal-up" data-delay="140">
-            <div class="service-card text-center">
-              <div class="badge rounded-pill text-white px-3 py-2 mb-3 fw-bold" style="background-color: var(--th-gold);">Step 02</div>
-              <h5>Tax Expert Review</h5>
-              <p class="text-muted-custom small mb-0">
-                A dedicated Pakistani tax consultant verifies all adjustable withholding taxes (mobile, vehicle, electricity, bank) to maximize refunds.
-              </p>
-            </div>
-          </div>
-          <div class="col-md-4 reveal-up" data-delay="220">
-            <div class="service-card text-center">
-              <div class="badge rounded-pill bg-emerald text-white px-3 py-2 mb-3 fw-bold" style="background-color: var(--th-emerald);">Step 03</div>
-              <h5>FBR Submission &amp; ATL</h5>
-              <p class="text-muted-custom small mb-0">
-                We submit your return on FBR IRIS and deliver your official acknowledgment receipt and updated Active Taxpayer certificate.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         TRANSPARENT PRICING PLANS
-         =================================================================== -->
-    <section id="pricing" class="py-5 bg-surface-alt">
-      <div class="container">
-        <div class="text-center mb-5 reveal-up">
-          <span class="hero-badge mb-2">Transparent PKR Pricing</span>
-          <h2 class="display-6 mb-2">Clear Plans, Zero Hidden Fees</h2>
-          <p class="text-muted-custom">Pay securely via Raast, JazzCash, EasyPaisa, or Pakistani Bank Transfer.</p>
-        </div>
-
-        <div class="row g-4 align-items-stretch">
-          <!-- Plan 1 -->
-          <div class="col-lg-4 reveal-up" data-delay="50">
-            <div class="pricing-card d-flex flex-column">
-              <h5 class="mb-1">Salaried &amp; Student</h5>
-              <p class="text-muted-custom small">Ideal for single-employer salaried individuals</p>
-              <div class="my-3">
-                <span class="fs-2 fw-extrabold">PKR 1,500</span>
-                <span class="text-muted-custom small">/ tax year</span>
-              </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="th-card p-4 h-100 d-flex flex-column">
+              <div class="small fw-bold text-uppercase text-body-secondary mb-1">Salaried Individual</div>
+              <div class="h3 fw-800 mb-2">Rs. 2,500 <span class="fs-6 fw-normal text-body-secondary">/ year</span></div>
+              <p class="small text-body-secondary">Ideal for private &amp; government employees with salary &amp; bank profit.</p>
               <ul class="list-unstyled small d-grid gap-2 mb-4 flex-grow-1">
-                <li><i class="bi bi-check-circle-fill text-emerald me-2"></i>FBR Income Tax Return</li>
-                <li><i class="bi bi-check-circle-fill text-emerald me-2"></i>Wealth Statement (Section 116)</li>
-                <li><i class="bi bi-check-circle-fill text-emerald me-2"></i>Withholding Tax Adjustments</li>
-                <li><i class="bi bi-check-circle-fill text-emerald me-2"></i>Free NTN Registration Included</li>
+                <li><i class="bi bi-check2 text-success me-1"></i> FBR IRIS Income Tax Return</li>
+                <li><i class="bi bi-check2 text-success me-1"></i> Form 116 Wealth Statement</li>
+                <li><i class="bi bi-check2 text-success me-1"></i> Employer Tax Credit Claim</li>
               </ul>
-              <button type="button" class="btn btn-outline-th w-100" data-bs-toggle="modal" data-bs-target="#filingWizardModal">
-                Choose Salaried Plan
-              </button>
+              <button class="btn btn-th-outline w-100" data-bs-toggle="modal" data-bs-target="#filingWizardModal" data-open-service="Individual & Salaried Tax Return (FBR IRIS)">Select Plan</button>
             </div>
           </div>
 
-          <!-- Plan 2 (Featured) -->
-          <div class="col-lg-4 reveal-up" data-delay="130">
-            <div class="pricing-card featured d-flex flex-column">
+          <div class="col-md-6 col-lg-3">
+            <div class="th-card p-4 h-100 d-flex flex-column border-2" style="border-color: var(--th-primary) !important;">
               <div class="d-flex justify-content-between align-items-center mb-1">
-                <h5 class="mb-0">Freelancer &amp; IT Pro</h5>
-                <span class="badge rounded-pill" style="background: var(--th-emerald); color: #fff;">Most Popular</span>
+                <span class="small fw-bold text-uppercase" style="color: var(--th-primary);">Freelancer / IT Export</span>
+                <span class="badge bg-success-subtle text-success">Popular</span>
               </div>
-              <p class="text-muted-custom small">Tailored for remote workers, exporters &amp; investors</p>
-              <div class="my-3">
-                <span class="fs-2 fw-extrabold text-emerald">PKR 3,500</span>
-                <span class="text-muted-custom small">/ tax year</span>
-              </div>
+              <div class="h3 fw-800 mb-2">Rs. 4,500 <span class="fs-6 fw-normal text-body-secondary">/ year</span></div>
+              <p class="small text-body-secondary">For remote developers, Upwork/Fiverr earners &amp; PSEB exporters.</p>
               <ul class="list-unstyled small d-grid gap-2 mb-4 flex-grow-1">
-                <li><i class="bi bi-check-circle-fill text-emerald me-2"></i>PSEB 0.25% / 1% Export Tax Filing</li>
-                <li><i class="bi bi-check-circle-fill text-emerald me-2"></i>Foreign Remittance (PRC) Reconciliation</li>
-                <li><i class="bi bi-check-circle-fill text-emerald me-2"></i>Multi-Source Income (Stocks, Rent, Profit)</li>
-                <li><i class="bi bi-check-circle-fill text-emerald me-2"></i>Dedicated Tax Consultant on WhatsApp</li>
+                <li><i class="bi bi-check2 text-success me-1"></i> Section 154A (0.25% / 1%) Filing</li>
+                <li><i class="bi bi-check2 text-success me-1"></i> PRC &amp; Foreign Remittance Recon</li>
+                <li><i class="bi bi-check2 text-success me-1"></i> PSEB Registration Guidance</li>
               </ul>
-              <button type="button" class="btn btn-emerald w-100" data-bs-toggle="modal" data-bs-target="#filingWizardModal">
-                Start Freelancer Filing
-              </button>
+              <button class="btn btn-th-primary w-100" data-bs-toggle="modal" data-bs-target="#filingWizardModal" data-open-service="Freelancer & IT Export Tax (PSEB 0.25%)">Select Plan</button>
             </div>
           </div>
 
-          <!-- Plan 3 -->
-          <div class="col-lg-4 reveal-up" data-delay="210">
-            <div class="pricing-card d-flex flex-column">
-              <h5 class="mb-1">Business &amp; AOP</h5>
-              <p class="text-muted-custom small">For sole proprietors, traders, clinics &amp; startups</p>
-              <div class="my-3">
-                <span class="fs-2 fw-extrabold">PKR 7,500</span>
-                <span class="text-muted-custom small">/ tax year</span>
-              </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="th-card p-4 h-100 d-flex flex-column">
+              <div class="small fw-bold text-uppercase text-body-secondary mb-1">Corporate Compliance Retainer</div>
+              <div class="h3 fw-800 mb-2">Rs. 25,000 <span class="fs-6 fw-normal text-body-secondary">/ month</span></div>
+              <p class="small text-body-secondary">Complete recurring tax, sales tax, SECP &amp; labor compliance.</p>
               <ul class="list-unstyled small d-grid gap-2 mb-4 flex-grow-1">
-                <li><i class="bi bi-check-circle-fill text-emerald me-2"></i>Business P&amp;L and Balance Sheet Prep</li>
-                <li><i class="bi bi-check-circle-fill text-emerald me-2"></i>Business Bank Account NTN Addition</li>
-                <li><i class="bi bi-check-circle-fill text-emerald me-2"></i>FBR Notice &amp; Audit Advisory</li>
-                <li><i class="bi bi-check-circle-fill text-emerald me-2"></i>Priority 12-Hour Processing</li>
+                <li><i class="bi bi-check2 text-success me-1"></i> Monthly FBR WHT &amp; PRA/SRB</li>
+                <li><i class="bi bi-check2 text-success me-1"></i> SECP Form A / 29 &amp; EOBI</li>
+                <li><i class="bi bi-check2 text-success me-1"></i> Audit Notice Reconciliation</li>
               </ul>
-              <button type="button" class="btn btn-outline-th w-100" data-bs-toggle="modal" data-bs-target="#filingWizardModal">
-                Choose Business Plan
-              </button>
+              <button class="btn btn-th-outline w-100" data-bs-toggle="modal" data-bs-target="#filingWizardModal" data-open-service="Tax & Corporate Compliance (Recurring Retainer)">Request Retainer</button>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="th-card p-4 h-100 d-flex flex-column">
+              <div class="small fw-bold text-uppercase text-body-secondary mb-1">Cloud ERP &amp; Virtual CFO</div>
+              <div class="h3 fw-800 mb-2">Custom <span class="fs-6 fw-normal text-body-secondary">/ project</span></div>
+              <p class="small text-body-secondary">QuickBooks/ERPNext setup, internal audit &amp; Excel MIS automation.</p>
+              <ul class="list-unstyled small d-grid gap-2 mb-4 flex-grow-1">
+                <li><i class="bi bi-check2 text-success me-1"></i> QBO / ERPNext Implementation</li>
+                <li><i class="bi bi-check2 text-success me-1"></i> Internal Audit &amp; FAR Controls</li>
+                <li><i class="bi bi-check2 text-success me-1"></i> 12-Month Cash Flow &amp; MIS</li>
+              </ul>
+              <a href="services.html" class="btn btn-th-outline w-100">Explore Advisory</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         PARALLAX CTA BANNER
-         =================================================================== -->
-    <section class="py-5">
+    <!-- FAQ Section -->
+    <section class="py-5" id="faq">
       <div class="container">
-        <div class="parallax-cta-banner reveal-up">
-          <div class="parallax-cta-pattern" data-parallax-speed="0.15"></div>
-          <div class="row align-items-center position-relative" style="z-index: 2;">
-            <div class="col-lg-8">
-              <span class="badge bg-warning text-dark fw-bold mb-2">Become an Active Filer Today</span>
-              <h2 class="text-white display-6 mb-2">Save up to 50% on Withholding Taxes Across Pakistan</h2>
-              <p class="text-white-50 mb-lg-0">
-                Join 52,000+ Pakistani professionals and businesses who trust taxhelp for compliant, stress-free FBR tax filing.
-              </p>
-            </div>
-            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-              <button type="button" class="btn btn-emerald btn-lg px-4" data-bs-toggle="modal" data-bs-target="#filingWizardModal">
-                File My Return Now <i class="bi bi-arrow-right ms-1"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         FAQ ACCORDION
-         =================================================================== -->
-    <section id="faq" class="py-5 mb-4">
-      <div class="container">
-        <div class="text-center mb-5 reveal-up">
-          <h2 class="display-6 mb-2">Frequently Asked Questions</h2>
-          <p class="text-muted-custom">Everything you need to know about FBR tax filing in Pakistan.</p>
-        </div>
-
         <div class="row justify-content-center">
-          <div class="col-lg-8 reveal-up">
+          <div class="col-lg-8">
+            <div class="text-center mb-4">
+              <span class="th-badge mb-2"><i class="bi bi-question-circle"></i> Frequently Asked Questions</span>
+              <h2 class="fw-800">Pakistan Tax &amp; Corporate Advisory FAQs</h2>
+            </div>
+
             <div class="accordion" id="taxFaqAccordion">
-              <div class="accordion-item bg-surface border mb-3 rounded-4 overflow-hidden">
-                <h2 class="accordion-header">
-                  <button class="accordion-button fw-bold bg-surface" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                    What documents do I need to file my FBR tax return?
+              <div class="accordion-item th-card mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                    What are the FBR salaried income tax slabs for FY 2026-27?
                   </button>
-                </h2>
+                </h3>
                 <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#taxFaqAccordion">
-                  <div class="accordion-body text-muted-custom small">
-                    You only need your CNIC, FBR IRIS login credentials (or we can reset/create them for you), your annual salary tax deduction certificate (Form 181) or bank statements, and basic details of assets/utilities registered in your name.
+                  <div class="accordion-body small text-body-secondary">
+                    Under the Finance Act 2026 (FY 2026-27), annual salary up to Rs. 600,000 (Rs. 50,000/month) is 0% exempt. Above Rs. 600,000, progressive rates apply at 1% (up to 1.2M), 11% (1.2M–2.2M), 20% (2.2M–3.2M), 25% (3.2M–4.1M), 29% (4.1M–5.6M), 32% (5.6M–7.0M), and 35% above Rs. 7.0M, with no high-earner salaried surcharge.
                   </div>
                 </div>
               </div>
 
-              <div class="accordion-item bg-surface border mb-3 rounded-4 overflow-hidden">
-                <h2 class="accordion-header">
-                  <button class="accordion-button collapsed fw-bold bg-surface" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                    How do Pakistani freelancers qualify for the 0.25% PSEB tax rate?
+              <div class="accordion-item th-card mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                    How do freelancers and IT companies qualify for the 0.25% tax rate?
                   </button>
-                </h2>
+                </h3>
                 <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#taxFaqAccordion">
-                  <div class="accordion-body text-muted-custom small">
-                    IT and IT-enabled service exporters registered with the Pakistan Software Export Board (PSEB) whose export proceeds arrive via official banking channels with a Proceed Realization Certificate (PRC) qualify for the 0.25% final tax regime.
+                  <div class="accordion-body small text-body-secondary">
+                    Under Section 154A of the Income Tax Ordinance, exporters of computer software, IT services, or IT-enabled services who bring export proceeds into Pakistan via banking channels (supported by Proceed Realization Certificates) and maintain active PSEB registration are taxed at a final rate of 0.25% (1.00% without PSEB).
                   </div>
                 </div>
               </div>
 
-              <div class="accordion-item bg-surface border rounded-4 overflow-hidden">
-                <h2 class="accordion-header">
-                  <button class="accordion-button collapsed fw-bold bg-surface" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-                    How long does it take to appear on the FBR Active Taxpayer List (ATL)?
+              <div class="accordion-item th-card mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                    Do you handle monthly WHT, provincial sales tax (PRA/SRB), and SECP filings for companies?
                   </button>
-                </h2>
+                </h3>
                 <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#taxFaqAccordion">
-                  <div class="accordion-body text-muted-custom small">
-                    Once your return is submitted (and ATL surcharge challan paid if filing after the annual deadline), FBR updates your Active Taxpayer status within 24 hours.
+                  <div class="accordion-body small text-body-secondary">
+                    Yes. Under our recurring <strong>Tax &amp; Corporate Compliance Retainer</strong>, we manage monthly FBR withholding statements, PRA/SRB/KPRA/BRA sales tax returns, SECP annual Form A / Form 29 filings, EOBI/PESSI contributions, and audit notice reconciliations.
                   </div>
                 </div>
               </div>
@@ -521,141 +540,141 @@
     </section>
   </main>
 
-  <!-- =====================================================================
-       FOOTER (WP footer.php ready)
-       ===================================================================== -->
-  <footer class="th-footer">
+  <!-- Footer -->
+  <footer class="th-footer py-5 mt-5">
     <div class="container">
-      <div class="row g-4 pb-4 border-bottom" style="border-color: var(--th-border-color) !important;">
+      <div class="row g-4">
         <div class="col-lg-4">
-          <img src="assets/images/logo-light.svg" alt="taxhelp" height="42" class="logo-light-mode mb-3" />
-          <img src="assets/images/logo-dark.svg" alt="taxhelp" height="42" class="logo-dark-mode mb-3" />
-          <p class="text-muted-custom small">
-            Pakistan&rsquo;s digital tax filing &amp; financial compliance platform. Empowering salaried professionals, freelancers, and businesses across Islamabad, Lahore, Karachi, and nationwide.
+          <a href="index.html" class="d-inline-block mb-3">
+            <img src="assets/images/logo-light.svg" alt="taxhelp" height="36" class="logo-light-mode" />
+            <img src="assets/images/logo-dark.svg" alt="taxhelp" height="36" class="logo-dark-mode" />
+          </a>
+          <p class="text-body-secondary small mb-3">
+            Modern Pakistani tax compliance, corporate advisory, cloud accounting, and financial automation built for salaried professionals, freelancers, and growing enterprises.
           </p>
+          <div class="d-flex gap-2">
+            <a href="services.html" class="btn btn-th-outline btn-sm">Explore All Services</a>
+            <button class="btn btn-th-primary btn-sm" data-bs-toggle="modal" data-bs-target="#filingWizardModal">Book Consultation</button>
+          </div>
         </div>
-        <div class="col-6 col-lg-2">
-          <h6 class="mb-3">Services</h6>
+        <div class="col-6 col-md-4 col-lg-3">
+          <h6 class="fw-bold mb-3">Tax &amp; Filing Services</h6>
           <ul class="list-unstyled small d-grid gap-2">
-            <li><a href="#services" class="text-muted-custom text-decoration-none">Salaried Tax Return</a></li>
-            <li><a href="#services" class="text-muted-custom text-decoration-none">PSEB Freelancer Tax</a></li>
-            <li><a href="#services" class="text-muted-custom text-decoration-none">NTN Registration</a></li>
-            <li><a href="#services" class="text-muted-custom text-decoration-none">Wealth Statement</a></li>
+            <li><a href="services.html#individual-tax">Individual &amp; Salaried Returns</a></li>
+            <li><a href="services.html#freelancer-pseb">Freelancer &amp; IT Exports (PSEB)</a></li>
+            <li><a href="services.html#ntn-atl">NTN Registration &amp; ATL Status</a></li>
+            <li><a href="services.html#tax-corporate-retainer">FBR &amp; Provincial Sales Tax (PRA/SRB)</a></li>
           </ul>
         </div>
-        <div class="col-6 col-lg-3">
-          <h6 class="mb-3">FBR Tools</h6>
+        <div class="col-6 col-md-4 col-lg-3">
+          <h6 class="fw-bold mb-3">Advisory &amp; Accounting</h6>
           <ul class="list-unstyled small d-grid gap-2">
-            <li><a href="#home" class="text-muted-custom text-decoration-none">PKR Tax Calculator 2026</a></li>
-            <li><a href="#pricing" class="text-muted-custom text-decoration-none">Filing Packages</a></li>
-            <li><a href="#faq" class="text-muted-custom text-decoration-none">FBR Tax Guides</a></li>
+            <li><a href="services.html#cloud-accounting">Cloud Accounting (QBO / ERPNext)</a></li>
+            <li><a href="services.html#internal-audit">Internal Audit &amp; Leakage Control</a></li>
+            <li><a href="services.html#financial-modeling">Financial Modeling &amp; Excel MIS</a></li>
+            <li><a href="services.html#secp-labor">SECP &amp; EOBI / PESSI Compliance</a></li>
           </ul>
         </div>
-        <div class="col-lg-3">
-          <h6 class="mb-3">Support &amp; Compliance</h6>
-          <p class="text-muted-custom small mb-2"><i class="bi bi-geo-alt-fill text-emerald me-1"></i> Blue Area, Islamabad, Pakistan</p>
-          <p class="text-muted-custom small mb-2"><i class="bi bi-envelope-fill text-emerald me-1"></i> support@taxhelp.pk</p>
-          <p class="text-muted-custom small mb-0"><i class="bi bi-whatsapp text-emerald me-1"></i> +92 300 0000000</p>
+        <div class="col-md-4 col-lg-2">
+          <h6 class="fw-bold mb-3">Tools &amp; Resources</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="index.html#calculator">FY 2026-27 Tax Calculator</a></li>
+            <li><a href="index.html#atl-checker">Active Taxpayer Check</a></li>
+            <li><a href="index.html#packages">Transparent Pricing</a></li>
+            <li><a href="index.html#faq">FBR Filing FAQs</a></li>
+          </ul>
         </div>
       </div>
-      <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 small text-muted-custom">
-        <span>&copy; 2026 taxhelp — Tax &amp; Financial Services. All rights reserved.</span>
-        <span>Built for FBR IRIS Compliance</span>
+      <hr class="my-4 opacity-25" />
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small text-body-secondary">
+        <div>&copy; 2026 <strong>taxhelp</strong> Pakistan. All rights reserved.</div>
+        <div>Estimates follow Finance Act 2026 (FY 2026-27) FBR schedules. Final liability verified by tax counsel.</div>
       </div>
     </div>
   </footer>
 
-  <!-- =====================================================================
-       MULTI-STEP FBR TAX FILING WIZARD MODAL
-       ===================================================================== -->
+  <!-- Guided Service & Filing Intake Wizard Modal -->
   <div class="modal fade" id="filingWizardModal" tabindex="-1" aria-labelledby="filingWizardLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content bg-surface border rounded-4 shadow-lg">
-        <div class="modal-header border-bottom" style="border-color: var(--th-border-color) !important;">
+      <div class="modal-content th-card border-0">
+        <div class="modal-header border-bottom">
           <div>
-            <h5 class="modal-title fw-bold" id="filingWizardLabel">Start Your FBR Tax Filing</h5>
-            <small class="text-muted-custom">Tax Year 2025-2026 &bull; Takes under 2 minutes</small>
+            <span class="th-badge mb-1"><i class="bi bi-shield-lock"></i> Confidential Tax &amp; Advisory Intake</span>
+            <h5 class="modal-title fw-bold" id="filingWizardLabel">Start Your Case with taxhelp</h5>
           </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-
-        <div class="progress rounded-0" style="height: 4px;">
-          <div id="wizardProgressBar" class="progress-bar" style="width: 33%; background-color: var(--th-emerald);"></div>
-        </div>
-
         <div class="modal-body p-4">
           <!-- Step 1 -->
           <div id="wizardStep1">
-            <h6 class="mb-3">1. Select Your Primary Income Source</h6>
-            <div class="d-grid gap-2 mb-4">
-              <label class="p-3 border rounded-3 d-flex align-items-center gap-3 cursor-pointer">
-                <input class="form-check-input mt-0" type="radio" name="wizardCategory" value="salaried" checked />
-                <div>
-                  <div class="fw-bold small">Salaried Individual</div>
-                  <div class="text-muted-custom" style="font-size: 0.78rem;">Monthly salary, allowances &amp; Form 181</div>
-                </div>
-              </label>
-              <label class="p-3 border rounded-3 d-flex align-items-center gap-3 cursor-pointer">
-                <input class="form-check-input mt-0" type="radio" name="wizardCategory" value="freelancer" />
-                <div>
-                  <div class="fw-bold small">Freelancer / IT Exporter (PSEB)</div>
-                  <div class="text-muted-custom" style="font-size: 0.78rem;">Upwork, Fiverr, remote contracts &amp; remittances</div>
-                </div>
-              </label>
-              <label class="p-3 border rounded-3 d-flex align-items-center gap-3 cursor-pointer">
-                <input class="form-check-input mt-0" type="radio" name="wizardCategory" value="business" />
-                <div>
-                  <div class="fw-bold small">Business / Sole Proprietor / NTN</div>
-                  <div class="text-muted-custom" style="font-size: 0.78rem;">Commercial operations, AOP &amp; new NTN</div>
-                </div>
-              </label>
+            <label for="wizardServiceSelect" class="form-label fw-semibold">Select Service Required</label>
+            <select id="wizardServiceSelect" class="form-select calc-select mb-3">
+              <optgroup label="Core FBR &amp; Individual Tax">
+                <option value="Individual & Salaried Tax Return (FBR IRIS)">Individual &amp; Salaried Tax Return (FBR IRIS)</option>
+                <option value="Freelancer & IT Export Tax (PSEB 0.25%)">Freelancer &amp; IT Export Tax (PSEB 0.25%)</option>
+                <option value="NTN Registration & ATL Activation">NTN Registration &amp; ATL Activation</option>
+                <option value="Wealth Statement & Reconciliation (Form 116)">Wealth Statement &amp; Reconciliation (Form 116)</option>
+              </optgroup>
+              <optgroup label="Corporate Retainer &amp; Advisory">
+                <option value="Tax & Corporate Compliance (Recurring Retainer)">1. Tax &amp; Corporate Compliance (Recurring Retainer)</option>
+                <option value="Cloud Accounting & ERP Implementation">2. Cloud Accounting &amp; ERP Implementation (QBO / ERPNext)</option>
+                <option value="Internal Audit & Leakage Control">3. Internal Audit &amp; Leakage Control (Project-Based)</option>
+                <option value="Financial Modeling, MIS & Automation">4. Financial Modeling, MIS &amp; Automation (Advisory)</option>
+              </optgroup>
+            </select>
+
+            <label for="wizardEntityType" class="form-label fw-semibold">Taxpayer / Business Category</label>
+            <select id="wizardEntityType" class="form-select calc-select mb-3">
+              <option value="Salaried Individual">Salaried Individual</option>
+              <option value="Freelancer / Remote IT Exporter">Freelancer / Remote IT Exporter</option>
+              <option value="Sole Proprietor / AOP">Sole Proprietor / Partnership (AOP)</option>
+              <option value="Private Limited Company (SECP)">Private Limited Company (Pvt. Ltd.)</option>
+            </select>
+
+            <label for="wizardNotes" class="form-label fw-semibold">Brief Scope or Query (Optional)</label>
+            <textarea id="wizardNotes" class="form-control" rows="2" placeholder="e.g., Monthly WHT + PRA retainer, QuickBooks migration, or FY 2026 return..."></textarea>
+
+            <div class="d-grid mt-4">
+              <button type="button" id="wizardNextBtn" class="btn btn-th-primary">Continue to Contact Details <i class="bi bi-arrow-right ms-1"></i></button>
             </div>
-            <button type="button" id="wizardNextTo2" class="btn btn-emerald w-100">
-              Continue <i class="bi bi-arrow-right ms-1"></i>
-            </button>
           </div>
 
           <!-- Step 2 -->
           <div id="wizardStep2" class="d-none">
-            <h6 class="mb-3">2. Your Contact &amp; CNIC Details</h6>
             <div class="mb-3">
-              <label class="form-label small fw-bold">Full Name (as per CNIC)</label>
-              <input type="text" class="form-control" placeholder="Muhammad Ahmed Khan" />
+              <label for="wizardFullName" class="form-label fw-semibold">Full Name / Company Name *</label>
+              <input type="text" id="wizardFullName" class="form-control" placeholder="e.g., Ahmed Raza / TechNova Pvt Ltd" required />
             </div>
             <div class="mb-3">
-              <label class="form-label small fw-bold">13-Digit CNIC Number</label>
-              <input type="text" class="form-control" placeholder="61101-1234567-1" />
+              <label for="wizardPhone" class="form-label fw-semibold">WhatsApp / Mobile Number *</label>
+              <input type="tel" id="wizardPhone" class="form-control" placeholder="03XX-XXXXXXX" required />
             </div>
-            <div class="mb-4">
-              <label class="form-label small fw-bold">WhatsApp / Mobile Number</label>
-              <input type="tel" class="form-control" placeholder="+92 300 1234567" />
+            <div class="mb-3">
+              <label for="wizardEmail" class="form-label fw-semibold">Email Address</label>
+              <input type="email" id="wizardEmail" class="form-control" placeholder="you@company.pk" />
             </div>
-            <div class="d-flex gap-2">
-              <button type="button" id="wizardBackTo1" class="btn btn-outline-th w-50">Back</button>
-              <button type="button" id="wizardSubmitBtn" class="btn btn-emerald w-50">Submit Request</button>
+            <div class="d-flex gap-2 mt-4">
+              <button type="button" id="wizardBackBtn" class="btn btn-th-outline">Back</button>
+              <button type="button" id="wizardSubmitBtn" class="btn btn-th-primary flex-grow-1">Submit &amp; Get Checklist</button>
             </div>
           </div>
 
           <!-- Step 3 -->
-          <div id="wizardStep3" class="d-none text-center py-3">
-            <div class="display-4 text-emerald mb-2"><i class="bi bi-check-circle-fill"></i></div>
-            <h5>Filing Case Created!</h5>
-            <p class="text-muted-custom small mb-3">
-              Your dedicated taxhelp consultant will message you on WhatsApp shortly to collect your Form 181 / bank statement.
-            </p>
-            <div class="p-2 rounded-3 bg-surface-alt border small fw-bold mb-3">
-              Reference ID: <span id="wizardRefCode" class="text-emerald">TH-PK-482910</span>
+          <div id="wizardStep3" class="d-none text-center py-2">
+            <div class="service-icon-box mx-auto mb-3 bg-success-subtle text-success">
+              <i class="bi bi-check2-circle fs-2"></i>
             </div>
-            <button type="button" class="btn btn-emerald w-100" data-bs-dismiss="modal">Done</button>
+            <h5 class="fw-bold">Case Reference Created!</h5>
+            <p class="text-body-secondary small mb-2">Reference ID: <strong id="wizardRefCode">TH-104829</strong></p>
+            <p class="small mb-3">Our tax &amp; advisory desk has logged your request for <strong id="wizardSummaryService"></strong> and will share your tailored document checklist via WhatsApp/Email shortly.</p>
+            <button type="button" class="btn btn-th-primary w-100" data-bs-dismiss="modal">Done</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Bootstrap 5.3 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- Theme Custom JS (WordPress wp_enqueue_script ready) -->
   <script src="assets/js/app.js"></script>
 </body>
 </html>

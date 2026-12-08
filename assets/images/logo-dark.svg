@@ -1,11 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 96" width="340" height="96">
-  <path d="M48 10 L14 23 V48 C14 68 29 82 48 89 V80 C34 74 23 62 23 48 V29 L48 19 Z" fill="#38BDF8"/>
-  <path d="M48 10 L82 23 V32 L73 36 V29 L48 19 Z" fill="#109954"/>
-  <path d="M82 45 V48 C82 68 67 82 48 89 V80 C62 74 73 62 73 48 V48 Z" fill="#E2B96B"/>
-  <rect x="33" y="46" width="6" height="12" rx="1.5" fill="#38BDF8"/>
-  <rect x="43" y="39" width="6" height="19" rx="1.5" fill="#38BDF8"/>
-  <rect x="53" y="31" width="6" height="22" rx="1.5" fill="#109954"/>
-  <path d="M27 52 L45 70 L84 31 L77 24 L45 56 L34 45 Z" fill="#109954"/>
-  <text x="102" y="61" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="44" letter-spacing="-1.5" fill="#F8FAFC">ta<tspan fill="#16A34A">x</tspan>help</text>
-  <text x="104" y="80" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="600" font-size="11.5" letter-spacing="2.3" fill="#94A3B8">TAX &amp; FINANCIAL SERVICES</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 44" fill="none">
+  <rect x="2" y="4" width="36" height="36" rx="10" fill="#14B8A6"/>
+  <path d="M12 22.5L17.5 28L28.5 16" stroke="#042F2E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="30" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="25" letter-spacing="-0.6" fill="#F8FAFC">tax<tspan fill="#2DD4BF">help</tspan></text>
 </svg>
